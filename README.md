@@ -1,126 +1,183 @@
-# Virtual_Mouse
-An AI-based application which let us control the mouse cursor by moving finger in Air in front of Camera of device.
- 
- <img src="https://user-images.githubusercontent.com/78357575/123516002-93aed580-d6b7-11eb-835b-ac7b284850d5.jpg" width="500" height="500">
+# Hand Gesture Mouse Control
 
-<br>
+A real-time hand tracking application that allows you to control your computer mouse using hand gestures captured through your webcam. Built with OpenCV, MediaPipe, and AutoPy.
 
-## About the Project:
-- The goal is to manage computers and others devices with gestures rather than pointing and clicking a mouse or touching a display directly.
-- In this project we use a approach that uses a video device to control the mouse system (Mouse Task).
+## Features
 
-<br>
+- **Mouse Movement**: Control cursor movement using your index finger
+- **Left Click**: Perform left clicks by bringing index and middle fingers together
+- **Right Click**: Perform right clicks by bringing thumb and index finger together
+- **Real-time Processing**: Smooth mouse movement with customizable smoothening
+- **Visual Feedback**: See hand landmarks and gesture recognition in real-time
+- **FPS Display**: Monitor application performance
 
-## Tech Stacks:
-- OpenCV (for image processing and drawing)
-- Mediapipe (for Hand Tracking)
-- PyAutoGui (for controlling mouse movement and click)
-- Numpy
+## Requirements
 
-<br>
+### Dependencies
 
-## Prerequisites:
-- Install python version 3.7 or more
-- Import all modules required for the project using this command
-```
-pip install <module name>
+```bash
+pip install opencv-python
+pip install mediapipe
+pip install autopy
+pip install numpy
 ```
 
-<br>
+### System Requirements
 
-## Hardware and Software Requirements:
-1. Webcam:
-   - cv2.VideoCapture(0) [For integrated Webcam]
-   - cv2.VideoCapture(1) [For Externally Joined Webcam]
-2. Required Libraries:
-   - **OpenCV [Open Source Computer Vision Library]:** OpenCV library in python is a computer vision library that is widely used for image analysis, image processing, detection, recognition, etc.
+- Python 3.7+
+- Webcam/Camera
+- Windows, macOS, or Linux
+- Sufficient lighting for hand detection
 
-   - **Mediapipe:**  It is a cross-platform library developed by Google that provides amazing ready-to-use ML solutions for computer vision tasks.
+## Installation
 
-   - **AutoPy:** AutoPy is a simple, cross-platform GUI automation library for Python. It includes functions for controlling the keyboard and mouse, finding colors and bitmaps on-screen, and displaying alerts.
+1. Clone or download the project files
+2. Install required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Run the application:
+   ```bash
+   python hand_mouse_control.py
+   ```
 
-<br>
+## Usage
 
-## Project Flow:
-- Find Hand Landmarks.
-- Get the tip of Index and middle fingers.
-- Check which finger are up.
-     Only Index finger up : Moving mouse
-- Convert Coordinates.
-- Smoothen Values.
-- Move Mouse.
-- Both Index and Middle fingers are up : Clicking mode.
-- Find distance between fingers.
-- Click mouse if distance are short. [distance to be specified]
-- Show frame rate.
-- Display the project i.e run virtual mouse. 
+### Gestures
 
+| Gesture | Action | Description |
+|---------|--------|-------------|
+| **Index Finger Only** | Mouse Movement | Point with your index finger to move the cursor |
+| **Index + Middle Finger** | Left Click | Raise both fingers and bring them close together |
+| **Thumb + Index Finger** | Right Click | Bring thumb and index finger close together |
 
-<br>
+### Controls
 
-## Project Approach:
-1. Image Resize :
-	Map camera coordinates to screen coordinates.
- 
-2. Segmentation :
-	Separate the hand area into RGB from a complex background.
- 
-3. Denoise:
-	Need to delete noisy pixels from the image.
- 
-4. Compute Center:
-	Draw a circle increasing the radius of the circle from the center coordinate until the circle meets the first black pixel.
-	When the algorithm finds first black pixel the it returns to the current radius.
- 
-5. Controlling Mouse:
-<br />-Mouse movement:
-	When the algorithm detects only index finger up then mouse moves according to the speed of hand movement.
-<br />-Left click:
-	When there is index and middle finger both up and distance between them is significantly low then is left click
-	
-<img src="https://github.com/bipulkarna97/Virtual_Mouse/assets/126940912/3817be58-ea1e-46b2-87cb-8ac5ccb2e24e" width="270" height="500">
+- **ESC**: Exit the application
+- **R**: Reset mouse position to center of screen
 
-<br>
-<br>
+### Setup
 
-## Features :
-* Can Move Your Cursor corresponding to your Index finger movement
-* Can track your hand in real-time
+1. Launch the application
+2. Position your hand within the purple rectangle frame
+3. Ensure good lighting for optimal hand detection
+4. Start using gestures to control your mouse
 
-<br>
+## Configuration
 
-## Working :
-* This project is a use case of Hand Tracking technology. 
-* As soon as the user shows up his hand in the camera the application detects it & draws a bounding box around the hand.
-* If User shows only Index Finger than he/she can Move Cursor.
-* To Click, User's Index and Middle finger both should be Up simultaneously. 
- 
-<br>
+You can modify these parameters at the top of the script:
 
-## Hand Landmarks:
-With the use of mediapipe python library we can detect face or hand landmarks based on our uses.
-<img src="https://github.com/bipulkarna97/Virtual_Mouse/assets/126940912/3c541758-bdf3-4ba7-927b-d6c912920c42)" width="600" height="340">
-<br>
+```python
+wCam, hCam = 640, 480      # Camera resolution
+frameR = 100               # Frame reduction (detection area)
+smoothening = 20           # Mouse movement smoothening (higher = smoother)
+```
 
-## Hand Tracking:
-<img src="https://github.com/bipulkarna97/Virtual_Mouse/assets/126940912/d33514f7-fd95-403c-93cf-03ddb8f7ad42" width="600" height="340">
-<br>
+### Hand Detection Settings
 
-## Packages Used:
-<img src="https://github.com/bipulkarna97/Virtual_Mouse/assets/126940912/475491a8-6b6f-44e7-95aa-315993fe5f44" width="600" height="340">
-<br>
+```python
+maxHands = 1               # Maximum number of hands to detect
+detectionCon = 0.7         # Detection confidence threshold
+trackCon = 0.5            # Tracking confidence threshold
+```
 
-## Future Scope:
-- Further, we plan to add more features such as enlarging and shrinking windows, closing window, etc. by using the palm and multiple fingers.
-- We can also open the browser or any drives (C:/D:/E: etc) with help of hand gestures instead of moving of cursor.
-- This system could also be useful in presentations and to reduce work space.
+## How It Works
 
-<br>
+1. **Hand Detection**: Uses MediaPipe to detect and track hand landmarks
+2. **Gesture Recognition**: Analyzes finger positions to determine gestures
+3. **Coordinate Mapping**: Maps hand position to screen coordinates
+4. **Mouse Control**: Uses AutoPy to move cursor and perform clicks
+5. **Smoothening**: Applies smoothening algorithm for natural mouse movement
 
-## Resources:
-<a href="https://www.youtube.com/watch?v=8gPONnGIPgw" target="_blank">YouTube : Murtaza's Workshop - Robotics and AI</a> <br>
-<a href="https://www.computervision.zone/courses/ai-virtual-mouse/" target="_blank">Computer Vision Zone Website : Murtaza's Workshop - Robotics and AI</a>
+## Features Details
 
-<br>
-<br>
-<h1 align="center">THANK YOU </h1>
+### Mouse Movement
+- Uses index finger tip position for cursor control
+- Direct mapping: where you point, the cursor goes
+- Smoothening applied to prevent jittery movement
+- Bounded to screen dimensions
+
+### Click Detection
+- **Left Click**: Distance between index and middle finger tips < 40 pixels
+- **Right Click**: Distance between thumb and index finger tips < 30 pixels
+- Click delay prevents multiple rapid clicks
+
+### Visual Interface
+- Real-time FPS counter
+- Hand landmark visualization
+- Gesture instruction display
+- Current finger state indicator
+- Detection frame boundary
+
+## Troubleshooting
+
+### Common Issues
+
+**Hand not detected:**
+- Ensure good lighting
+- Keep hand within the purple frame
+- Check camera permissions
+
+**Mouse movement too fast/slow:**
+- Adjust the `smoothening` parameter
+- Modify `frameR` for detection area size
+
+**Clicks not registering:**
+- Adjust distance thresholds in click detection
+- Ensure fingers are clearly separated when not clicking
+
+**Performance issues:**
+- Close other camera applications
+- Reduce camera resolution
+- Check CPU usage
+
+## Customization
+
+### Adding New Gestures
+
+To add new gestures, modify the finger detection logic:
+
+```python
+# Example: Peace sign detection
+if fingers == [0, 1, 1, 0, 0]:  # Index and middle up
+    # Custom action here
+    pass
+```
+
+### Adjusting Sensitivity
+
+```python
+# Mouse movement sensitivity
+smoothening = 15  # Lower = more sensitive
+
+# Click sensitivity
+click_threshold = 35  # Adjust click detection distance
+```
+
+## Technical Details
+
+- **Hand Tracking**: MediaPipe Hands solution
+- **Computer Vision**: OpenCV for image processing
+- **Mouse Control**: AutoPy for system mouse control
+- **Coordinate Mapping**: NumPy interpolation for smooth mapping
+
+## Limitations
+
+- Works best with single hand
+- Requires good lighting conditions
+- May have latency on slower systems
+- AutoPy compatibility varies by system
+
+## Contributing
+
+Feel free to submit issues, fork the repository, and create pull requests for any improvements.
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## Acknowledgments
+
+- MediaPipe team for hand tracking technology
+- OpenCV community for computer vision tools
+- AutoPy developers for mouse control functionality
